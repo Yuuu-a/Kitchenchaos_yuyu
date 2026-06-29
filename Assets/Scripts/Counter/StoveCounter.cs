@@ -16,10 +16,10 @@ public class StoveCounter : BaseCounter, IHasProgress
 
     [SerializeField] private FryingRecipeSO[] fryingRecipeSOArray;
     [SerializeField] private BurnedRecipeSO[] burnedRecipeSOArray;
-    private float fryingTimer; //¼ÆÊ±Æ÷
-    private float burnedTimer; //¼ÆÊ±Æ÷
-    private FryingRecipeSO fryingRecipeSO; //¹ñÌ¨ÉÏµÄso
-    private BurnedRecipeSO burnedRecipeSO; //¹ñÌ¨ÉÏµÄso
+    private float fryingTimer; //è®¡æ—¶å™¨
+    private float burnedTimer; //è®¡æ—¶å™¨
+    private FryingRecipeSO fryingRecipeSO; //æŸœå°ä¸Šçš„so
+    private BurnedRecipeSO burnedRecipeSO; //æŸœå°ä¸Šçš„so
     private State state;
     public enum State
     {
@@ -138,12 +138,12 @@ public class StoveCounter : BaseCounter, IHasProgress
             }
             else
             {
-                //Íæ¼ÒºÍ¹ñÌ¨¶¼Ã»ÓĞ
+                //ç©å®¶å’ŒæŸœå°éƒ½æ²¡æœ‰
             }
         }
         else
         {
-            if (player.IsKitchenObject()) //Íæ¼ÒÓĞ¶«Î÷
+            if (player.IsKitchenObject()) //ç©å®¶æœ‰ä¸œè¥¿
             {
                 if (player.GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject))
                 {
@@ -164,7 +164,7 @@ public class StoveCounter : BaseCounter, IHasProgress
                     ProgressNormalized = 0
                 });
             }
-            else //Íæ¼ÒÊÖÉÏÃ»¶«Î÷ ÄÃ×ßÎïÆ·
+            else //ç©å®¶æ‰‹ä¸Šæ²¡ä¸œè¥¿ æ‹¿èµ°ç‰©å“
             {
                 GetKitchenObject().SetKitchenObjectParent(player);
 

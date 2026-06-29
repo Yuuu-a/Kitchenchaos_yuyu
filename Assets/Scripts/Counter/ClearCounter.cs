@@ -16,12 +16,12 @@ public class ClearCounter : BaseCounter
             }
             else
             {
-                //Íæ¼ÒºÍ¹ñÌ¨¶¼Ã»ÓĞ
+                //ç©å®¶å’ŒæŸœå°éƒ½æ²¡æœ‰
             }
         }
         else
         {
-            if (player.IsKitchenObject()) //Íæ¼ÒÓĞ¶«Î÷
+            if (player.IsKitchenObject()) //ç©å®¶æœ‰ä¸œè¥¿
             {
                 if(player.GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject))
                 {
@@ -30,10 +30,10 @@ public class ClearCounter : BaseCounter
                         GetKitchenObject().DestroySelf();
                     }
                 }
-                else // Íæ¼ÒÓĞ¶«Î÷µ«²»ÊÇÅÌ×Ó ¹ñÌ¨ÓĞÅÌ×Ó
+                else // ç©å®¶æœ‰ä¸œè¥¿ä½†ä¸æ˜¯ç›˜å­ æŸœå°æœ‰ç›˜å­
                 {
 
-                    Debug.Log("¹ñÌ¨ÓĞÅÌ×Ó");
+                    Debug.Log("æŸœå°æœ‰ç›˜å­");
                     if (GetKitchenObject().TryGetPlate(out plateKitchenObject))
                     {
                         if (plateKitchenObject.TryAddIngredient(player.GetKitchenObject().GetKitchenObjectSO()))

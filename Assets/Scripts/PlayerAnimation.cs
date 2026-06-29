@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerAnimation : MonoBehaviour //¸Ã½Å±¾Ó¦¸Ã¹ÒÔØÔÚ¶¯»­²ã Óë¸¸¶ÔÏóÂß¼­²ã·Ö¿ª
+public class PlayerAnimation : MonoBehaviour //è¯¥è„šæœ¬åº”è¯¥æŒ‚è½½åœ¨åŠ¨ç”»å±‚ ä¸çˆ¶å¯¹è±¡é€»è¾‘å±‚åˆ†å¼€
 {
-    private const string IS_WALKING = "IsWalking"; //animation controllerÀïµÄÅĞ¶ÏÌõ¼şÃû³Æ
+    private const string IS_WALKING = "IsWalking"; //animation controlleré‡Œçš„åˆ¤æ–­æ¡ä»¶åç§°
 
     [SerializeField]private Player player;
 
@@ -12,12 +12,12 @@ public class PlayerAnimation : MonoBehaviour //¸Ã½Å±¾Ó¦¸Ã¹ÒÔØÔÚ¶¯»­²ã Óë¸¸¶ÔÏóÂß
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();    //»ñÈ¡×é¼ş
+        animator = GetComponent<Animator>();    //è·å–ç»„ä»¶
     }
 
     private void Update()
     {
-        animator.SetBool(IS_WALKING,player.IsWalking()); //ÉèÖÃcontrollerÀïµÄ±äÁ¿×´Ì¬ µÚÒ»¸öÊÇÃû³ÆµÚ¶ş¸öÊÇ×´Ì¬
+        animator.SetBool(IS_WALKING,player.IsWalking()); //è®¾ç½®controlleré‡Œçš„å˜é‡çŠ¶æ€ ç¬¬ä¸€ä¸ªæ˜¯åç§°ç¬¬äºŒä¸ªæ˜¯çŠ¶æ€
     }
 
 }

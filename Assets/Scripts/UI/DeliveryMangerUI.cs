@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class DeliveryMangerUI : MonoBehaviour
 {
-    [SerializeField] private Transform RecipeContainer; //¸¸¶ÔÏó
-    [SerializeField] private Transform RecipeTemple;    //Ä£°å
+    [SerializeField] private Transform RecipeContainer; //çˆ¶å¯¹è±¡
+    [SerializeField] private Transform RecipeTemple;    //æ¨¡æ¿
 
     private void Awake()
     {
@@ -31,7 +31,7 @@ public class DeliveryMangerUI : MonoBehaviour
 
     public void UpdateVisual()
     {
-        foreach (Transform child in RecipeContainer) //ÅĞ¶Ï×Ó¶ÔÏóÊÇ²»ÊÇÕâ¸öÄ£°å
+        foreach (Transform child in RecipeContainer) //åˆ¤æ–­å­å¯¹è±¡æ˜¯ä¸æ˜¯è¿™ä¸ªæ¨¡æ¿
         {
             if (child == RecipeTemple) continue;
             else

@@ -6,16 +6,16 @@ using UnityEngine.UI;
 public class ProgressBarUI : MonoBehaviour
 {
     [SerializeField] private Image barImage;
-    [SerializeField] private GameObject hasProgressGameObject; //½Ó¿ÚÎŞ·¨ÊµÀı»¯ ÓÃ¶ÔÏó»ñÈ¡
+    [SerializeField] private GameObject hasProgressGameObject; //æ¥å£æ— æ³•å®ä¾‹åŒ– ç”¨å¯¹è±¡è·å–
 
-    private IHasProgress hasProgress; //Òª»ñÈ¡µÄ½Ó¿Ú
+    private IHasProgress hasProgress; //è¦è·å–çš„æ¥å£
 
     private void Start()
     {
         hasProgress = hasProgressGameObject.GetComponent<IHasProgress>();
         if(hasProgress == null)
         {
-            //Debug.LogError("³ö´í");
+            //Debug.LogError("å‡ºé”™");
         }
         hasProgress.OnProgressChanged += CuttingCounter_OnProgressChanged;
 

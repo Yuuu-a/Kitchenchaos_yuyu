@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ResetStaticData : MonoBehaviour //ÖØÖÃ¾²Ì¬ÊÂ¼ş¼àÌıµÄ·½·¨ ·ñÔò¿ÉÄÜ»á¶à´Î¼àÌı
+public class ResetStaticData : MonoBehaviour //é‡ç½®é™æ€äº‹ä»¶ç›‘å¬çš„æ–¹æ³• å¦åˆ™å¯èƒ½ä¼šå¤šæ¬¡ç›‘å¬
 {
     private void Awake()
     {

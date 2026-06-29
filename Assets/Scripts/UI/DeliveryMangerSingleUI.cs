@@ -19,7 +19,7 @@ public class DeliveryMangerSingleUI : MonoBehaviour
         Text.text = recipeSO.recipeName;
 
 
-        foreach (Transform child in IconContainer) //判断子对象是不是这个模板
+        foreach (Transform child in IconContainer) //鍒ゆ柇瀛愬璞℃槸涓嶆槸杩欎釜妯℃澘
         {
             if (child == IconTemple) continue;
             else

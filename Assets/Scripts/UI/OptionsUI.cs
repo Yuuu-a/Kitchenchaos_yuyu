@@ -29,7 +29,7 @@ public class OptionsUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI pauseText;
     [SerializeField] private Transform pressToRebindKeyTransform;
 
-    private Action onCloseButtonAction; //ÓÃÀ´ÏÔÊ¾´«ÈëµÄÎ¯ÍÐ½Å±¾¶ÔÓ¦µÄui ÊµÏÖÁË½âñî
+    private Action onCloseButtonAction; //ç”¨æ¥æ˜¾ç¤ºä¼ å…¥çš„å§”æ‰˜è„šæœ¬å¯¹åº”çš„ui å®žçŽ°äº†è§£è€¦
 
     public static OptionsUI Instance { get; private set; }
 
@@ -76,8 +76,8 @@ public class OptionsUI : MonoBehaviour
     private void UpdateVisual()
     {
         
-        MusicText.text = "ÒôÀÖ£º" + Mathf.Round(MusicManager.Instance.GetVolume() * 10f); //³Ë10²¢ÇÒËÄÉáÎåÈë
-        SoundText.text = "ÒôÐ§£º" + Mathf.Round(SoundManager.Instance.GetVolume() * 10f);
+        MusicText.text = "éŸ³ä¹ï¼š" + Mathf.Round(MusicManager.Instance.GetVolume() * 10f); //ä¹˜10å¹¶ä¸”å››èˆäº”å…¥
+        SoundText.text = "éŸ³æ•ˆï¼š" + Mathf.Round(SoundManager.Instance.GetVolume() * 10f);
 
         moveUpText.text = GameInput.Instance.GetBindingText(GameInput.Binding.Move_Up);
         moveDownText.text = GameInput.Instance.GetBindingText(GameInput.Binding.Move_Down);
@@ -100,7 +100,7 @@ public class OptionsUI : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
-    private void ShowPressToRebindKey() //ÌáÊ¾ui
+    private void ShowPressToRebindKey() //æç¤ºui
     {
         pressToRebindKeyTransform.gameObject.SetActive(true);
     }
@@ -113,7 +113,7 @@ public class OptionsUI : MonoBehaviour
     private void RebindBinding(GameInput.Binding binding)
     {
         ShowPressToRebindKey();     
-        GameInput.Instance.RebindBinding(binding, () => { //´«ÈëÒ»¸öÎ¯ÍÐ
+        GameInput.Instance.RebindBinding(binding, () => { //ä¼ å…¥ä¸€ä¸ªå§”æ‰˜
             HidePressToRebindKey();
             UpdateVisual();
         } );

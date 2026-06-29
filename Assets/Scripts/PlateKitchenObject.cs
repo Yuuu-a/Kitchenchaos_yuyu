@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlateKitchenObject : KitchenObject
 {
-    public event EventHandler<OnIngredientAddedEventArgs> OnIngredientAdded; //¸øÅÌ×ÓÌí¼Ó¶«Î÷
+    public event EventHandler<OnIngredientAddedEventArgs> OnIngredientAdded; //ç»™ç›˜å­æ·»åŠ ä¸œè¥¿
     public class OnIngredientAddedEventArgs : EventArgs
     {
         public KitchenObjectSO kitchenObjectSO;

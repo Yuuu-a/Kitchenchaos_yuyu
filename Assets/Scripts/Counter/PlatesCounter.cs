@@ -10,7 +10,7 @@ public class PlatesCounter : BaseCounter
 
     [SerializeField] private KitchenObjectSO kitchenObjectSO;
 
-    private float spawnPlateTimer; //¼ÆÊ±Æ÷
+    private float spawnPlateTimer; //è®¡æ—¶å™¨
     private float spawnPlateTimerMax = 4f;
     private int spawnPlateCount;
     private int spawnPlateCountMax = 4;
@@ -20,7 +20,7 @@ public class PlatesCounter : BaseCounter
         spawnPlateTimer += Time.deltaTime;
         if(spawnPlateTimer > spawnPlateTimerMax)
         {
-            spawnPlateTimer = 0; //¹éÁãÏÂÃæĞ´Âß¼­
+            spawnPlateTimer = 0; //å½’é›¶ä¸‹é¢å†™é€»è¾‘
 
             if(KitchenGameManager.Instance.IsGamePlaying() && spawnPlateCount < spawnPlateCountMax)
             {

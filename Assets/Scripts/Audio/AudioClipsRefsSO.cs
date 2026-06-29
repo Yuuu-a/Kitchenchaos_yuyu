@@ -6,10 +6,10 @@ using UnityEngine;
 public class AudioClipsRefsSO : ScriptableObject
 {
     
-    public AudioClip[] chop;    //ÇÐ
+    public AudioClip[] chop;    //åˆ‡
     public AudioClip[] deliveryFail;
     public AudioClip[] deliverySuccess;
-    public AudioClip[] footstep; //½ÇÉ«½Å²½
+    public AudioClip[] footstep; //è§’è‰²è„šæ­¥
     public AudioClip[] objectDrop;
     public AudioClip[] objectPickup;
     public AudioClip   stoveSizzle;

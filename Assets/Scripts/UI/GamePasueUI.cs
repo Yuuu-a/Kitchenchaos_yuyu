@@ -23,14 +23,14 @@ public class GamePasueUI : MonoBehaviour
         OptionsButton.onClick.AddListener(() =>
         {
             Hide();
-            OptionsUI.Instance.Show(Show); //ÓÃÓÚÑ¡ÏîÃæ°å¹Ø±ÕÊ± ÏÔÊ¾µÄui
+            OptionsUI.Instance.Show(Show); //é¢ã„¤ç°¬é–«å¤ã€é—ˆãˆ¡æ¾˜éæŠ½æ£´éƒ? é„å‰§ãšé¨å‰ˆi
         });
     }
     private void Start()
     {
         KitchenGameManager.Instance.OnPaused += UI_OnPaused;
         KitchenGameManager.Instance.OnUnpaused += UI_OnUnpaused;
-        Hide(); //·ÅÔÚ×îºó ÒòÎª·ÅµÚÒ»¸ö¾ÍÊ§»î ÊÂ¼ş¼àÌı²»ÉÏ
+        Hide(); //é€æƒ§æ¹ªéˆ?éš? é¥çŠ±è´Ÿé€å‰§îƒ‡æ¶“?æ¶“î„æ°¨æ¾¶è¾¨æ¤¿ æµœå¬©æ¬¢é©æˆæƒ‰æ¶“å¶„ç¬‚
     }
     private void UI_OnUnpaused(object sender, System.EventArgs e)
     {

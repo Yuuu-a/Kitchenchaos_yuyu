@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlateCompleteVisual : MonoBehaviour
 {
-    [Serializable] //Ìí¼ÓĞòÁĞ»¯ºó×Ô¶¨ÒåÁĞ±í²ÅÄÜ±»¿´¼û ×¢ÒâºÍ±äÁ¿µÄ¿É¼ûĞòÁĞ»¯²»Ò»Ñù!!
+    [Serializable] //æ·»åŠ åºåˆ—åŒ–åè‡ªå®šä¹‰åˆ—è¡¨æ‰èƒ½è¢«çœ‹è§ æ³¨æ„å’Œå˜é‡çš„å¯è§åºåˆ—åŒ–ä¸ä¸€æ ·!!
     public struct KitchenObjectSO_GameObject
     {
         public KitchenObjectSO kitchenObjectSO;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public static class Loader //静态类
+public static class Loader //闈欐�佺被
 {
     public enum Scene
     {
@@ -16,12 +16,12 @@ public static class Loader //静态类
 
     public static void Load(Scene targetScene)
     {
-        Loader.targetScene = targetScene; //保存
+        Loader.targetScene = targetScene; //淇濆瓨
 
-        SceneManager.LoadScene(Scene.LoadingScene.ToString()); //起码有一帧渲染loading 
+        SceneManager.LoadScene(Scene.LoadingScene.ToString()); //璧风爜鏈変竴甯ф覆鏌搇oading 
     }
     public static void LoaderCallback()
     {
-        SceneManager.LoadScene(targetScene.ToString()); //当loadingCallback加载好后 进入game界面 就不会出现点击后卡在主界面的情况
+        SceneManager.LoadScene(targetScene.ToString()); //褰搇oadingCallback鍔犺浇濂藉悗 杩涘叆game鐣岄潰 灏变笉浼氬嚭鐜扮偣鍑诲悗鍗″湪涓荤晫闈㈢殑鎯呭喌
     }
 }

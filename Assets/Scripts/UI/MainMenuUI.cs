@@ -16,7 +16,7 @@ public class MainMenuUI : MonoBehaviour
         });
         quitButton.onClick.AddListener(() =>
         {
-            Application.Quit(); //≤ª¡ÀΩ‚
+            Application.Quit(); //‰∏ç‰∫ÜËß£
         });
 
         Time.timeScale = 1f;

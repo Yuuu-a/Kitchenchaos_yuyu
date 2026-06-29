@@ -2,13 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Unity.Netcode;
 using UnityEngine;
 
-public class Player : MonoBehaviour, IKitchenObjectParent
+public class Player : NetworkBehaviour, IKitchenObjectParent
 {
-
-
-    public static Player Instance {  get; private set; }
+    //public static Player Instance {  get; private set; }
 
     public event EventHandler OnPickSomething;
     public event EventHandler<OnSelectedCounterChangeArgs> OnSelectedCounterChange;
@@ -19,28 +18,24 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
     private KitchenObject kitchenObject;
 
-    [SerializeField] private Transform KitchenObjectParentTopPoint; //·¬ÇÑÔÚ°åÉÏµÄÎ»ÖÃ
-    [SerializeField] private float MoveSpeed = 7.0f; //ÉèÖÃÎªË½ÓÐ ¼õÉÙ¸´ÔÓ¶È ÆäËûÀàÎÞ·¨·ÃÎÊ
-    [SerializeField] private GameInput gameInput; //¹ÒÔØÒ»¸öÓÐGameInput½Å±¾µÄ¿Õ¶ÔÏó ¿ÉÒÔÖØ¸´Ê¹ÓÃÕâ¸ö¶ÔÏó ²¢ÇÒÖ±½ÓÊµÀý»¯»áÏûºÄÄÚ´æ
+    [SerializeField] private Transform KitchenObjectParentTopPoint; //ç•ªèŒ„åœ¨æ¿ä¸Šçš„ä½ç½®
+    [SerializeField] private float MoveSpeed = 7.0f; //è®¾ç½®ä¸ºç§æœ‰ å‡å°‘å¤æ‚åº¦ å…¶ä»–ç±»æ— æ³•è®¿é—®
+    //[SerializeField] private GameInput gameInput; //æŒ‚è½½ä¸€ä¸ªæœ‰GameInputè„šæœ¬çš„ç©ºå¯¹è±¡ å¯ä»¥é‡å¤ä½¿ç”¨è¿™ä¸ªå¯¹è±¡ å¹¶ä¸”ç›´æŽ¥å®žä¾‹åŒ–ä¼šæ¶ˆè€—å†…å­˜
 
-    private bool isWalking; //ÅÐ¶ÏÌõ¼þ ±äÁ¿Ê××ÖÄ¸Ð¡Ð´ Ë½ÓÐ¸ü°²È« ¶¨ÒåÒ»¸ö¹«¹²·½·¨À´»ñÈ¡
+    private bool isWalking; //åˆ¤æ–­æ¡ä»¶ å˜é‡é¦–å­—æ¯å°å†™ ç§æœ‰æ›´å®‰å…¨ å®šä¹‰ä¸€ä¸ªå…¬å…±æ–¹æ³•æ¥èŽ·å–
     private Vector3 lastDir;
     private BaseCounter selectdeCounter;
 
     private void Awake()
     {
-        if(Instance != null)
-        {
-            Debug.LogError("³¬¹ýÒ»¸öPlayerÊµÀý");
-        }
-        Instance = this;
+        //Instance = this;
 
     }
 
     private void Start()
     {
-        gameInput.OnInteractAction += GameInput_OnInteractAction;
-        gameInput.OnInteractActionAlter += GameInput_OnInteractActionAlter;
+        GameInput.Instance.OnInteractAction += GameInput_OnInteractAction;
+        GameInput.Instance.OnInteractActionAlter += GameInput_OnInteractActionAlter;
     }
 
     private void GameInput_OnInteractActionAlter(object sender, EventArgs e)
@@ -76,7 +71,7 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
     public void HandleInteractions()
     {
-        Vector2 inputVector = gameInput.GetMovementVectorNormalized();
+        Vector2 inputVector = GameInput.Instance.GetMovementVectorNormalized();
         Vector3 moveDir = new Vector3(inputVector.x, 0, inputVector.y);
 
         if(moveDir != Vector3.zero)
@@ -110,16 +105,16 @@ public class Player : MonoBehaviour, IKitchenObjectParent
     public void HandleMovement()
     {
 
-        Vector2 inputVector = gameInput.GetMovementVectorNormalized();
-        Vector3 moveDir = new Vector3(inputVector.x, 0, inputVector.y); //Ö±½Ó×ª»¯vector2 ÊÇºáÏòºÍ¸ß¶ÈÒÆ¶¯ ÐèÒª×ªÎªvector3
+        Vector2 inputVector = GameInput.Instance.GetMovementVectorNormalized();
+        Vector3 moveDir = new Vector3(inputVector.x, 0, inputVector.y); //ç›´æŽ¥è½¬åŒ–vector2 æ˜¯æ¨ªå‘å’Œé«˜åº¦ç§»åŠ¨ éœ€è¦è½¬ä¸ºvector3
 
         float moveDistance = MoveSpeed * Time.deltaTime;
         float playerRadius = .7f;
-        float playerHeight = 2f; //¶¨ÒåÍæ¼Ò°ë¾¶ºÍ¸ß¶È ·½±ãºóÐøÊ¹ÓÃ
+        float playerHeight = 2f; //å®šä¹‰çŽ©å®¶åŠå¾„å’Œé«˜åº¦ æ–¹ä¾¿åŽç»­ä½¿ç”¨
 
-        //ÏÂÃæÕâ¸ö·½·¨·µ»ØÒ»¸öbool Èç¹ûÇ°ÃæÓÐÎïÌå¾Í»á·µ»Øtrue ÄÜ·ñÒÆ¶¯È¡·´¼´¿É µÚÒ»µÚ¶þ±äÁ¿ÊÇ½ºÄÒµ×²¿ºÍ¸ß¶È µÚÈýÊÇ°ë¾¶ µÚËÄÊÇ·½Ïò µÚÎåÊÇ¾àÀë
+        //ä¸‹é¢è¿™ä¸ªæ–¹æ³•è¿”å›žä¸€ä¸ªbool å¦‚æžœå‰é¢æœ‰ç‰©ä½“å°±ä¼šè¿”å›žtrue èƒ½å¦ç§»åŠ¨å–åå³å¯ ç¬¬ä¸€ç¬¬äºŒå˜é‡æ˜¯èƒ¶å›Šåº•éƒ¨å’Œé«˜åº¦ ç¬¬ä¸‰æ˜¯åŠå¾„ ç¬¬å››æ˜¯æ–¹å‘ ç¬¬äº”æ˜¯è·ç¦»
         bool canMove = !Physics.CapsuleCast(transform.position, transform.position + Vector3.up * playerHeight, playerRadius, moveDir, moveDistance);
-        if (!canMove) //ÏÈÅÐ¶ÏÕâ¸öÏòÁ¿ÊÇ·ñÓÐx·½ÏòµÄ Èç¹ûÓÐ¼ì²âÅö×² ÔÙ¼ì²âÊÇ·ñÓÐz
+        if (!canMove) //å…ˆåˆ¤æ–­è¿™ä¸ªå‘é‡æ˜¯å¦æœ‰xæ–¹å‘çš„ å¦‚æžœæœ‰æ£€æµ‹ç¢°æ’ž å†æ£€æµ‹æ˜¯å¦æœ‰z
         {
             Vector3 moveDirX = new Vector3(moveDir.x, 0, 0);
             canMove = (moveDir.x > +0.5f || moveDir.x < -0.5f) && !Physics.CapsuleCast(transform.position, transform.position + Vector3.up * playerHeight, playerRadius, moveDirX, moveDistance);
@@ -139,20 +134,20 @@ public class Player : MonoBehaviour, IKitchenObjectParent
                 }
                 else
                 {
-                    //xºÍz·½ÏòÉÏ¶¼Ã»ÓÐ¿ÉÒÆ¶¯µÄ
+                    //xå’Œzæ–¹å‘ä¸Šéƒ½æ²¡æœ‰å¯ç§»åŠ¨çš„
                 }
             }
         }
-        if (canMove) //ÊµÏÖÅö×²¼ì²â
+        if (canMove) //å®žçŽ°ç¢°æ’žæ£€æµ‹
         {
-            transform.position += moveDir * moveDistance; //³ËÉÏÖ¡¸üÐÂÊ±¼ä ÕâÑùÖ¡ÂÊ±ä»¯ÒÆËÙ²»»á±ä
+            transform.position += moveDir * moveDistance; //ä¹˜ä¸Šå¸§æ›´æ–°æ—¶é—´ è¿™æ ·å¸§çŽ‡å˜åŒ–ç§»é€Ÿä¸ä¼šå˜
         }
 
-        isWalking = moveDir != Vector3.zero;    //ÅÐ¶ÏÊäÈëÏòÁ¿ÊÇ·ñÎªÔ­µã ²»ÊÇÔòËµÃ÷ÒÆ¶¯ÁË
+        isWalking = moveDir != Vector3.zero;    //åˆ¤æ–­è¾“å…¥å‘é‡æ˜¯å¦ä¸ºåŽŸç‚¹ ä¸æ˜¯åˆ™è¯´æ˜Žç§»åŠ¨äº†
 
         float rotateSpeed = 10f;
         transform.forward = Vector3.Slerp(transform.forward, moveDir, Time.deltaTime * rotateSpeed);
-    } //¸ºÔðÊäÈë²¿·Ö GameInput·µ»Øvector2
+    } //è´Ÿè´£è¾“å…¥éƒ¨åˆ† GameInputè¿”å›žvector2
 
     public void SetSelectedCounter(BaseCounter baseCounter)
     {
@@ -160,7 +155,7 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
         OnSelectedCounterChange?.Invoke(this, new OnSelectedCounterChangeArgs
         {
-            selectedCounter = selectdeCounter //ºóÃæµÄÊÇÉäÏß¼ì²âµÄcounter Ç°ÃæµÄÊÇÕâ¸öÀà¶¨ÒåµÄ
+            selectedCounter = selectdeCounter //åŽé¢çš„æ˜¯å°„çº¿æ£€æµ‹çš„counter å‰é¢çš„æ˜¯è¿™ä¸ªç±»å®šä¹‰çš„
         });
     }
 
@@ -169,7 +164,7 @@ public class Player : MonoBehaviour, IKitchenObjectParent
         return KitchenObjectParentTopPoint;
     }
 
-    public void SetKitchenObject(KitchenObject kitchenObject) //»ñÈ¡ÎïÌåÒÔ¼°ÒôÐ§
+    public void SetKitchenObject(KitchenObject kitchenObject) //èŽ·å–ç‰©ä½“ä»¥åŠéŸ³æ•ˆ
     {
         this.kitchenObject = kitchenObject;
 

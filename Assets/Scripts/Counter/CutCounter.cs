@@ -31,20 +31,20 @@ public class CutCounter : BaseCounter, IHasProgress
 
                     OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs
                     {
-                        ProgressNormalized = (float)cuttingProgress/ cuttingRecipeSO.cuttingProgressMax //Í³Ò»ÀàĞÍ
+                        ProgressNormalized = (float)cuttingProgress/ cuttingRecipeSO.cuttingProgressMax //ç»Ÿä¸€ç±»å‹
                     });
                 }
             }
             else
             {
-                //Íæ¼ÒºÍ¹ñÌ¨¶¼Ã»ÓĞ
+                //ç©å®¶å’ŒæŸœå°éƒ½æ²¡æœ‰
             }
         }
         else
         {
-            if (player.IsKitchenObject()) //Íæ¼ÒÓĞ¶«Î÷
+            if (player.IsKitchenObject()) //ç©å®¶æœ‰ä¸œè¥¿
             {
-                if (player.GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject)) //Íæ¼ÒÓĞÅÌ×Ó¼ì²â¹ñÌ¨ÎïÆ·ÄÜ·ñ±»¶ËÉÏ
+                if (player.GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject)) //ç©å®¶æœ‰ç›˜å­æ£€æµ‹æŸœå°ç‰©å“èƒ½å¦è¢«ç«¯ä¸Š
                 {
                     if (plateKitchenObject.TryAddIngredient(GetKitchenObject().GetKitchenObjectSO()))
                     {
@@ -69,7 +69,7 @@ public class CutCounter : BaseCounter, IHasProgress
 
             OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs
             {
-                ProgressNormalized = (float)cuttingProgress / cuttingRecipeSO.cuttingProgressMax //Í³Ò»ÀàĞÍ
+                ProgressNormalized = (float)cuttingProgress / cuttingRecipeSO.cuttingProgressMax //ç»Ÿä¸€ç±»å‹
             });
 
             OnCut?.Invoke(this, EventArgs.Empty);
@@ -77,8 +77,8 @@ public class CutCounter : BaseCounter, IHasProgress
 
             if (cuttingProgress >= cuttingRecipeSO.cuttingProgressMax)
             {
-                GetKitchenObject().DestroySelf(); //Ïû³ı°¸°åÉÏµÄ²ËÆ·
-                KitchenObject.SpawnKitchenObject(cuttingRecipeSO.Output, this);//³öÏÖÇĞÆ¬
+                GetKitchenObject().DestroySelf(); //æ¶ˆé™¤æ¡ˆæ¿ä¸Šçš„èœå“
+                KitchenObject.SpawnKitchenObject(cuttingRecipeSO.Output, this);//å‡ºç°åˆ‡ç‰‡
             }
         }
     }

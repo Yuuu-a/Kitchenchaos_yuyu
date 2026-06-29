@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlateIconSingleUI : MonoBehaviour //改变实例化的模板icon
+public class PlateIconSingleUI : MonoBehaviour //鏀瑰彉瀹炰緥鍖栫殑妯℃澘icon
 {
     [SerializeField] private Image image;
 

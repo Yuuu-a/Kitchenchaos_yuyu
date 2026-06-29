@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu()] //³öÏÖÔÚ´´½¨ÁĞ±í
+[CreateAssetMenu()] //å‡ºç°åœ¨åˆ›å»ºåˆ—è¡¨
 public class RecipeSO : ScriptableObject
 {
     public List<KitchenObjectSO> kitchenObjectSOList;

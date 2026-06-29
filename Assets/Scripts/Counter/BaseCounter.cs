@@ -8,7 +8,7 @@ public class BaseCounter : MonoBehaviour, IKitchenObjectParent
 {
     public static event EventHandler OnAnyObjectHere;
 
-    [SerializeField] private Transform counterTopPoint; //番茄在板上的位置
+    [SerializeField] private Transform counterTopPoint; //鐣寗鍦ㄦ澘涓婄殑浣嶇疆
     private KitchenObject kitchenObject;
 
     public static void ResetStaticData()

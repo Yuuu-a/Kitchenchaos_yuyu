@@ -14,7 +14,7 @@ public class DeliveryManger : MonoBehaviour
 
     [SerializeField] private RecipeListSO recipeListSO;
 
-    private List<RecipeSO> WaitingRecipeSOList; //´æ´¢ÊµÊ±¿Í»§¶©µ¥
+    private List<RecipeSO> WaitingRecipeSOList; //å­˜å‚¨å®æ—¶å®¢æˆ·è®¢å•
     private float spawnRecipeTimer;
     private float spawnRecipeTimerMax = 4f;
     private int spawnRecipeCounterMax = 4;
@@ -34,7 +34,7 @@ public class DeliveryManger : MonoBehaviour
             spawnRecipeTimer = spawnRecipeTimerMax;
             if(KitchenGameManager.Instance.IsGamePlaying() && WaitingRecipeSOList.Count < spawnRecipeCounterMax)
             {
-                RecipeSO recipeSO =  recipeListSO.recipeSOList[UnityEngine.Random.Range(0, recipeListSO.recipeSOList.Count)]; //´æ´¢Ëæ»úÉú³ÉµÄ¶©µ¥
+                RecipeSO recipeSO =  recipeListSO.recipeSOList[UnityEngine.Random.Range(0, recipeListSO.recipeSOList.Count)]; //å­˜å‚¨éšæœºç”Ÿæˆçš„è®¢å•
                 WaitingRecipeSOList.Add(recipeSO);
                 OnRecipeSpawned?.Invoke(this, EventArgs.Empty);
             }
@@ -45,14 +45,14 @@ public class DeliveryManger : MonoBehaviour
     {
         for(int i = 0; i < WaitingRecipeSOList.Count; i++)
         {
-            RecipeSO waitingRecipe = WaitingRecipeSOList[i]; //±éÀú¶©µ¥
+            RecipeSO waitingRecipe = WaitingRecipeSOList[i]; //éå†è®¢å•
             if(waitingRecipe.kitchenObjectSOList.Count == plateKitchenObject.GetKitchenObjectSOList().Count)
             {
-                bool plateMatchRecipe = true; //Ä¬ÈÏÎªÕæ Èç¹ûÓĞ²ËÆ·ÕÒ²»µ½¾ÍÎª¼Ù
-                foreach(KitchenObjectSO RecipeKitchenObjectSO in waitingRecipe.kitchenObjectSOList) //±éÀú¶©µ¥µÄ²Ë
+                bool plateMatchRecipe = true; //é»˜è®¤ä¸ºçœŸ å¦‚æœæœ‰èœå“æ‰¾ä¸åˆ°å°±ä¸ºå‡
+                foreach(KitchenObjectSO RecipeKitchenObjectSO in waitingRecipe.kitchenObjectSOList) //éå†è®¢å•çš„èœ
                 {
                     bool found = false;
-                    foreach(KitchenObjectSO plateKitchenObjectSO in plateKitchenObject.GetKitchenObjectSOList())//±éÀúÅÌ×ÓµÄ²Ë
+                    foreach(KitchenObjectSO plateKitchenObjectSO in plateKitchenObject.GetKitchenObjectSOList())//éå†ç›˜å­çš„èœ
                     {
                         if(plateKitchenObjectSO == RecipeKitchenObjectSO)
                         {
@@ -62,7 +62,7 @@ public class DeliveryManger : MonoBehaviour
 
                     if (!found)
                     {
-                        plateMatchRecipe = false;//Ã»ÕÒµ½ Æ¥Åä½á¹ûÉèÎªfalse
+                        plateMatchRecipe = false;//æ²¡æ‰¾åˆ° åŒ¹é…ç»“æœè®¾ä¸ºfalse
                     }
                 }
 
@@ -75,7 +75,7 @@ public class DeliveryManger : MonoBehaviour
                     return;
                 }
             }
-            //Ìá½»Ê§°Ü
+            //æäº¤å¤±è´¥
             DeliveryFailed?.Invoke(this, EventArgs.Empty);
         }
     }

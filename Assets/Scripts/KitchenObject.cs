@@ -12,24 +12,24 @@ public class KitchenObject : MonoBehaviour
         return KitchenObjectSO; 
     }
     
-    public void SetKitchenObjectParent(IKitchenObjectParent kitchenObjectParent) //ÊµÏÖ²ËÆ·µÄÒÆ¶¯
+    public void SetKitchenObjectParent(IKitchenObjectParent kitchenObjectParent) //å®ç°èœå“çš„ç§»åŠ¨
     {
         if(this.kitchenObjectParent != null)
         {
-            this.kitchenObjectParent.ClearKitchenObject(); //Èç¹ûÒÑ¾­ÊôÓÚÄ³¸öÀà Çå³ş
+            this.kitchenObjectParent.ClearKitchenObject(); //å¦‚æœå·²ç»å±äºæŸä¸ªç±» æ¸…æ¥š
         }
 
         this.kitchenObjectParent = kitchenObjectParent;
 
         if (this.kitchenObjectParent.IsKitchenObject())
         {
-            Debug.LogError("ÒÑ¾­´æÔÚÒ»¸öKitchenObjectParent"); //ÅĞ¶ÏÊÇ·ñÓĞ²ËÆ· ÓĞ¾Í²»Éú³É
+            Debug.LogError("å·²ç»å­˜åœ¨ä¸€ä¸ªKitchenObjectParent"); //åˆ¤æ–­æ˜¯å¦æœ‰èœå“ æœ‰å°±ä¸ç”Ÿæˆ
             return;
         }
 
         kitchenObjectParent.SetKitchenObject(this);
 
-        transform.SetParent(kitchenObjectParent.GetKitchenObjectFollowTransform()); //½«¸¸¶ÔÏóÉèÎª´«ÈëµÄÀà
+        transform.SetParent(kitchenObjectParent.GetKitchenObjectFollowTransform()); //å°†çˆ¶å¯¹è±¡è®¾ä¸ºä¼ å…¥çš„ç±»
         transform.localPosition = Vector3.zero;
     }
     public IKitchenObjectParent GetKitchenObjectParent()

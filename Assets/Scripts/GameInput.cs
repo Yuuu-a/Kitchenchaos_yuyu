@@ -10,11 +10,11 @@ public class GameInput : MonoBehaviour
     public static GameInput Instance { get; private set; }
 
     private PlayerInputActions playerInputActions;
-    //Ò»¸öÊÇ object£¨Ë­·¢µÄ£©£¬Ò»¸öÊÇ EventArgs£¨´øÁËÊ²Ã´Êı¾İ£©¡£
-    public event EventHandler OnInteractAction; //¶¨ÒåÒ»¸öÊÂ¼ş¹ã²¥¸ø±ğµÄ½Å±¾ ·ñÔòÃ¿¸ö½Å±¾¶¼Òª¶¨ÒåPlayerInputActions
+    //ä¸€ä¸ªæ˜¯ objectï¼ˆè°å‘çš„ï¼‰ï¼Œä¸€ä¸ªæ˜¯ EventArgsï¼ˆå¸¦äº†ä»€ä¹ˆæ•°æ®ï¼‰ã€‚
+    public event EventHandler OnInteractAction; //å®šä¹‰ä¸€ä¸ªäº‹ä»¶å¹¿æ’­ç»™åˆ«çš„è„šæœ¬ å¦åˆ™æ¯ä¸ªè„šæœ¬éƒ½è¦å®šä¹‰PlayerInputActions
     public event EventHandler OnInteractActionAlter;
     public event EventHandler OnPause;
-    public event EventHandler OnBindingRebind; //¹Ø±ÕÏÔÊ¾µÄÈçºÎ¸ü¸Ä¼üÎ»µÄ½çÃæ
+    public event EventHandler OnBindingRebind; //å…³é—­æ˜¾ç¤ºçš„å¦‚ä½•æ›´æ”¹é”®ä½çš„ç•Œé¢
 
     public enum Binding
     {
@@ -38,21 +38,21 @@ public class GameInput : MonoBehaviour
             playerInputActions.LoadBindingOverridesFromJson(PlayerPrefs.GetString(PLAYER_PREFS_BINDINGS));
         }
 
-        playerInputActions.Player.Enable();//ÊµÀı»¯²¢ÇÒÆôÓÃËü
+        playerInputActions.Player.Enable();//å®ä¾‹åŒ–å¹¶ä¸”å¯ç”¨å®ƒ
 
-        playerInputActions.Player.Interact.performed += Interact_performed; //performedÊÇ±íÊ¾°´ÏÂµÄÒ»Ë²¼ä Ïàµ±ÓÚgetkeydown
+        playerInputActions.Player.Interact.performed += Interact_performed; //performedæ˜¯è¡¨ç¤ºæŒ‰ä¸‹çš„ä¸€ç¬é—´ ç›¸å½“äºgetkeydown
         playerInputActions.Player.InteractAlter.performed += InteractAlter_performed;
         playerInputActions.Player.Pause.performed += Pause_performed;
 
     }
 
-    private void OnDestroy() //ÒòÎªPlayerInputActions»¹ÔÚ³ÌĞòÖĞ Ò»¸ö³¡¾°Ìø×ªµ½±ğµÄ³¡¾° ¶¨ÒåµÄÊÂ¼ş»á³öÏÖ¿ÕÒıÓÃµÈÔ­Òò ×îºóÒ»¸öapiÊÇÊÍ·Å×ÊÔ´
+    private void OnDestroy() //å› ä¸ºPlayerInputActionsè¿˜åœ¨ç¨‹åºä¸­ ä¸€ä¸ªåœºæ™¯è·³è½¬åˆ°åˆ«çš„åœºæ™¯ å®šä¹‰çš„äº‹ä»¶ä¼šå‡ºç°ç©ºå¼•ç”¨ç­‰åŸå›  æœ€åä¸€ä¸ªapiæ˜¯é‡Šæ”¾èµ„æº
     {
         playerInputActions.Player.Interact.performed -= Interact_performed; 
         playerInputActions.Player.InteractAlter.performed -= InteractAlter_performed;
         playerInputActions.Player.Pause.performed -= Pause_performed;
 
-        playerInputActions.Dispose(); //ÊÍ·Å×ÊÔ´
+        playerInputActions.Dispose(); //é‡Šæ”¾èµ„æº
     }
 
     private void Pause_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
@@ -62,14 +62,14 @@ public class GameInput : MonoBehaviour
 
     private void InteractAlter_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        OnInteractActionAlter?.Invoke(this, EventArgs.Empty); //ºóÃæµÄÎª¿ÕÖµ
+        OnInteractActionAlter?.Invoke(this, EventArgs.Empty); //åé¢çš„ä¸ºç©ºå€¼
     }
 
-    //ÕâÊÇÒ»¸ö»Øµ÷º¯Êı£¨Callback£©¡£µ±Íæ¼Ò´¥·¢ Interact ¶¯×÷Ê±£¬ÊäÈëÏµÍ³»á×Ô¶¯µ÷ÓÃÕâ¸ö·½·¨²¢´«Èë°´¼üÉÏÏÂÎÄÊı¾İ obj
-    private void Interact_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj) //callbackcontextÊÇperformedÄÇ¶¨ÒåµÄ ¼ÓÕâ¸ö²ÎÊıÊÇÒòÎª ¶¨Òåperformed´«ÈëµÄ
+    //è¿™æ˜¯ä¸€ä¸ªå›è°ƒå‡½æ•°ï¼ˆCallbackï¼‰ã€‚å½“ç©å®¶è§¦å‘ Interact åŠ¨ä½œæ—¶ï¼Œè¾“å…¥ç³»ç»Ÿä¼šè‡ªåŠ¨è°ƒç”¨è¿™ä¸ªæ–¹æ³•å¹¶ä¼ å…¥æŒ‰é”®ä¸Šä¸‹æ–‡æ•°æ® obj
+    private void Interact_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj) //callbackcontextæ˜¯performedé‚£å®šä¹‰çš„ åŠ è¿™ä¸ªå‚æ•°æ˜¯å› ä¸º å®šä¹‰performedä¼ å…¥çš„
     {
-        OnInteractAction?.Invoke(this,EventArgs.Empty); //ºóÃæµÄÎª¿ÕÖµ
-        //Ò»¸öÊÇ object£¨Ë­·¢µÄ£©£¬Ò»¸öÊÇ EventArgs£¨´øÁËÊ²Ã´Êı¾İ£©¡£
+        OnInteractAction?.Invoke(this,EventArgs.Empty); //åé¢çš„ä¸ºç©ºå€¼
+        //ä¸€ä¸ªæ˜¯ objectï¼ˆè°å‘çš„ï¼‰ï¼Œä¸€ä¸ªæ˜¯ EventArgsï¼ˆå¸¦äº†ä»€ä¹ˆæ•°æ®ï¼‰ã€‚
     }
 
     public string GetBindingText(Binding binding)
@@ -78,7 +78,7 @@ public class GameInput : MonoBehaviour
         {
             default:
             case Binding.Move_Up:
-                return playerInputActions.Player.Move.bindings[1].ToDisplayString(); //²»´Ó0¿ªÊ¼ ÊÇÒòÎªmoveÖĞ0ÊÇÒ»¸öVector2
+                return playerInputActions.Player.Move.bindings[1].ToDisplayString(); //ä¸ä»0å¼€å§‹ æ˜¯å› ä¸ºmoveä¸­0æ˜¯ä¸€ä¸ªVector2
             case Binding.Move_Down:
                 return playerInputActions.Player.Move.bindings[2].ToDisplayString();
             case Binding.Move_Left:
@@ -96,7 +96,7 @@ public class GameInput : MonoBehaviour
 
     public void RebindBinding(Binding binding, Action onActionRebound)
     {
-        playerInputActions.Player.Disable();  //·ÀÖ¹¸ÉÈÅ
+        playerInputActions.Player.Disable();  //é˜²æ­¢å¹²æ‰°
 
         InputAction inputAction;
         int bindingIndex;
@@ -134,24 +134,24 @@ public class GameInput : MonoBehaviour
                 break;
         }
 
-        inputAction.PerformInteractiveRebinding(bindingIndex)  //unityÌá¹©µÄapi ¼àÌıÏÂÒ»¸ö°´¼üÊäÈë
-            .OnComplete(callback => {                          //¼àÌıÍê³ÉºóÖ´ĞĞµÄÂß¼­ callbackÖ¸µÄÊÇÖØ°ó¶¨µÄ¶ÔÏó
-                callback.Dispose();                            //ĞèÒªÊÍ·Å ·ñÔò»áÄÚ´æĞ¹Â©
+        inputAction.PerformInteractiveRebinding(bindingIndex)  //unityæä¾›çš„api ç›‘å¬ä¸‹ä¸€ä¸ªæŒ‰é”®è¾“å…¥
+            .OnComplete(callback => {                          //ç›‘å¬å®Œæˆåæ‰§è¡Œçš„é€»è¾‘ callbackæŒ‡çš„æ˜¯é‡ç»‘å®šçš„å¯¹è±¡
+                callback.Dispose();                            //éœ€è¦é‡Šæ”¾ å¦åˆ™ä¼šå†…å­˜æ³„æ¼
                 playerInputActions.Player.Enable();
                 onActionRebound();
 
-                PlayerPrefs.SetString(PLAYER_PREFS_BINDINGS, playerInputActions.SaveBindingOverridesAsJson()); //¼ÇÂ¼ÖØÔØµÄ¼üÎ»ÒÔjsonĞÎÊ½
+                PlayerPrefs.SetString(PLAYER_PREFS_BINDINGS, playerInputActions.SaveBindingOverridesAsJson()); //è®°å½•é‡è½½çš„é”®ä½ä»¥jsonå½¢å¼
                 PlayerPrefs.Save();
 
-                OnBindingRebind?.Invoke(this, EventArgs.Empty);//¼¤»îÊäÈëÏµÍ³ ÔÙÖ´ĞĞÍâ²¿´«ÈëµÄÎ¯ÍĞ ×îºóÖ´ĞĞÕâ¸öÊÂ¼ş¹Ø±ÕÌáÊ¾ui
+                OnBindingRebind?.Invoke(this, EventArgs.Empty);//æ¿€æ´»è¾“å…¥ç³»ç»Ÿ å†æ‰§è¡Œå¤–éƒ¨ä¼ å…¥çš„å§”æ‰˜ æœ€åæ‰§è¡Œè¿™ä¸ªäº‹ä»¶å…³é—­æç¤ºui
             })
-            .Start(); //Æô¶¯ Ç°ÃæÖ»ÊÇÂß¼­
+            .Start(); //å¯åŠ¨ å‰é¢åªæ˜¯é€»è¾‘
     }
     public Vector2 GetMovementVectorNormalized()
     {
-        Vector2 inputVector = playerInputActions.Player.Move.ReadValue<Vector2>();  //»ñÈ¡µ±Ç°µÄÖµ
+        Vector2 inputVector = playerInputActions.Player.Move.ReadValue<Vector2>();  //è·å–å½“å‰çš„å€¼
 
-        inputVector = inputVector.normalized; //ÏòÁ¿¹éÒ»»¯ Ğ±ÏòÒÆ¶¯×ÜÏòÁ¿ÒÀ¾ÉÎª1
+        inputVector = inputVector.normalized; //å‘é‡å½’ä¸€åŒ– æ–œå‘ç§»åŠ¨æ€»å‘é‡ä¾æ—§ä¸º1
 
         return inputVector;
     }

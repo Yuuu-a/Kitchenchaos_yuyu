@@ -8,7 +8,7 @@ public class SoundManager : MonoBehaviour
     private const string PLAYER_PREFS_SOUND_EFFECTS_VOLUME = "SoundEffectsVolume";
     public static SoundManager Instance { get; private set; }
 
-    private float volume = .5f; //×÷ÎªuiµÄÒôÁ¿
+    private float volume = .5f; //ä½œä¸ºuiçš„éŸ³é‡
 
     [SerializeField] private AudioClipsRefsSO audioClipsRefsSO;
 
@@ -16,14 +16,14 @@ public class SoundManager : MonoBehaviour
     {
         Instance = this;
 
-        volume = PlayerPrefs.GetFloat(PLAYER_PREFS_SOUND_EFFECTS_VOLUME,.5f); //ºóÃæµÄÊÇÄ¬ÈÏÖµ
+        volume = PlayerPrefs.GetFloat(PLAYER_PREFS_SOUND_EFFECTS_VOLUME,.5f); //åé¢çš„æ˜¯é»˜è®¤å€¼
     }
-    private void Start() //×¢Òâ¾²Ì¬ÀàÊôÓÚÀà ÇĞ»»³¡¾°ºó»á³öÎÊÌâÓ¦¸ÃÖØÖÃ
+    private void Start() //æ³¨æ„é™æ€ç±»å±äºç±» åˆ‡æ¢åœºæ™¯åä¼šå‡ºé—®é¢˜åº”è¯¥é‡ç½®
     {
         DeliveryManger.Instance.DeliverySuccess += DeliveryManger_DeliverySuccess;
         DeliveryManger.Instance.DeliveryFailed += DeliberyManger_DeliveryFailed;
         CutCounter.OnAnyCut += CutCounter_OnAnyCut;
-        Player.Instance.OnPickSomething += Player_OnPickSomething;
+        //Player.Instance.OnPickSomething += Player_OnPickSomething;
         BaseCounter.OnAnyObjectHere += BaseCounter_OnAnyObjectHere;
         TrashCounter.OnAnyObjectPlacedHere += TrashCounter_OnAnyObjectHere;
     }
@@ -85,7 +85,7 @@ public class SoundManager : MonoBehaviour
         }
 
         PlayerPrefs.SetFloat(PLAYER_PREFS_SOUND_EFFECTS_VOLUME,volume);
-        PlayerPrefs.Save(); //ÉèÖÃ²¢´æµµ
+        PlayerPrefs.Save(); //è®¾ç½®å¹¶å­˜æ¡£
     }
 
     public float GetVolume()

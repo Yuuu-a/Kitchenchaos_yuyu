@@ -6,7 +6,7 @@ public class PlayerSound : MonoBehaviour
 {
     private Player player;
     private float footStepTimer;
-    private float footStepTimerMax = .1f; //间隔0.1秒再播放走路音频
+    private float footStepTimerMax = .1f; //闂撮殧0.1绉掑啀鎾斁璧拌矾闊抽
 
     private void Awake()
     {

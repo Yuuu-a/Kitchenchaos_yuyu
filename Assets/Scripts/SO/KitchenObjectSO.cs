@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu()] //±ØÒªµÄ
+[CreateAssetMenu()] //å¿…è¦çš„
 public class KitchenObjectSO : ScriptableObject
 {
     public Transform prefab;

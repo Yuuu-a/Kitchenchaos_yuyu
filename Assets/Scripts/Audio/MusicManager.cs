@@ -19,7 +19,7 @@ public class MusicManager : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
-        volume =  PlayerPrefs.GetFloat(PLAYER_PREFS_MUSIC_EFFECTS_VOLUME, .5f); //ºóÃæµÄÊÇÄ¬ÈÏÖµ
+        volume =  PlayerPrefs.GetFloat(PLAYER_PREFS_MUSIC_EFFECTS_VOLUME, .5f); //åé¢çš„æ˜¯é»˜è®¤å€¼
 
         audioSource.volume = volume;
     }
@@ -33,7 +33,7 @@ public class MusicManager : MonoBehaviour
         }
         audioSource.volume = volume;
         PlayerPrefs.SetFloat(PLAYER_PREFS_MUSIC_EFFECTS_VOLUME, volume);
-        PlayerPrefs.Save(); //ÉèÖÃ²¢´æµµ
+        PlayerPrefs.Save(); //è®¾ç½®å¹¶å­˜æ¡£
     }
 
     public float GetVolume()

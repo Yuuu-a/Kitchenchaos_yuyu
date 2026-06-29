@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class KitchenGameManager : MonoBehaviour //ÓÎÏ·¹ÜÀíÀà ¹ÜÀí½ø³Ì
+public class KitchenGameManager : MonoBehaviour //é”Ÿæ–¤æ‹·æˆé”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹· é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·
 {
     public static KitchenGameManager Instance { get; private set; }
     public event EventHandler OnPaused;//ui
@@ -18,9 +18,9 @@ public class KitchenGameManager : MonoBehaviour //ÓÎÏ·¹ÜÀíÀà ¹ÜÀí½ø³Ì
     }
 
     private State state;
-    private float CountdowmToStartTimer = 3f;
+    private float CountdowmToStartTimer = 1f;
     private float GamePlayingTimer;
-    private float GamePlayingTimerMax = 60f;
+    private float GamePlayingTimerMax = 300f;
     private bool isGamePaused;
 
     public event EventHandler OnStateChanged;
@@ -35,8 +35,12 @@ public class KitchenGameManager : MonoBehaviour //ÓÎÏ·¹ÜÀíÀà ¹ÜÀí½ø³Ì
 
     private void Start()
     {
-        GameInput.Instance.OnPause += GameManager_OnPause; //Âß¼­
-        GameInput.Instance.OnInteractAction += Instance_OnInteractAction;//µã»÷Òş²Ø½Ì³Ì
+        GameInput.Instance.OnPause += GameManager_OnPause; //é”Ÿç«­ç¡·æ‹·
+        GameInput.Instance.OnInteractAction += Instance_OnInteractAction;//é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·é”Ÿæ–¤æ‹·äºŸå›é”Ÿ?
+        
+        //å¨´å¬­ç˜¯æµ£è·¨æ•¤éšåº¨æ½°é’çŠ»æ«
+        state = State.CountdowmToStart;
+        OnStateChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void Instance_OnInteractAction(object sender, EventArgs e)

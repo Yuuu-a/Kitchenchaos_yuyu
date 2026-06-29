@@ -12,7 +12,7 @@ public class PlatesCounterVisual : MonoBehaviour
 
     private void Awake()
     {
-        plateVisualGameObjectList = new List<GameObject>(); //ÁĞ±íÓÃÀ´²îÒì»¯¸ß¶È ¼ÇµÃÔÚawake³õÊ¼»¯
+        plateVisualGameObjectList = new List<GameObject>(); //åˆ—è¡¨ç”¨æ¥å·®å¼‚åŒ–é«˜åº¦ è®°å¾—åœ¨awakeåˆå§‹åŒ–
     }
 
     private void Start()

@@ -9,7 +9,7 @@ public class SelectedCounterVisual : MonoBehaviour
 
     private void Start()
     {
-        Player.Instance.OnSelectedCounterChange += Player_OnSelectedCounterChange;
+        //Player.Instance.OnSelectedCounterChange += Player_OnSelectedCounterChange;
     }
 
     private void Player_OnSelectedCounterChange(object sender, Player.OnSelectedCounterChangeArgs e)
