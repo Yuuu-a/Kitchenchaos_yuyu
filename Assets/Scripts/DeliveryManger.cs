@@ -1,9 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-public class DeliveryManger : MonoBehaviour
+public class DeliveryManger : NetworkBehaviour
 {
     public event EventHandler DeliverySuccess;
     public event EventHandler DeliveryFailed;
@@ -15,7 +16,7 @@ public class DeliveryManger : MonoBehaviour
     [SerializeField] private RecipeListSO recipeListSO;
 
     private List<RecipeSO> WaitingRecipeSOList; //存储实时客户订单
-    private float spawnRecipeTimer;
+    private float spawnRecipeTimer = 4f;
     private float spawnRecipeTimerMax = 4f;
     private int spawnRecipeCounterMax = 4;
     private int successfulRecipeAmount;
@@ -28,17 +29,26 @@ public class DeliveryManger : MonoBehaviour
 
     public void Update()
     {
+        if(!IsServer) return; //只在服务器上生成订单
+
         spawnRecipeTimer -= Time.deltaTime;
         if(spawnRecipeTimer < 0f)
         {
             spawnRecipeTimer = spawnRecipeTimerMax;
             if(KitchenGameManager.Instance.IsGamePlaying() && WaitingRecipeSOList.Count < spawnRecipeCounterMax)
             {
-                RecipeSO recipeSO =  recipeListSO.recipeSOList[UnityEngine.Random.Range(0, recipeListSO.recipeSOList.Count)]; //存储随机生成的订单
-                WaitingRecipeSOList.Add(recipeSO);
-                OnRecipeSpawned?.Invoke(this, EventArgs.Empty);
+                int SpawnRecipeIndex = UnityEngine.Random.Range(0, recipeListSO.recipeSOList.Count);
+                SpawnRecipeClientRpc(SpawnRecipeIndex);
             }
         }
+    }
+
+    [ClientRpc]
+    private void SpawnRecipeClientRpc(int SpawnRecipeIndex) //给每个客户端发送订单生成的消息
+    {
+        RecipeSO recipeSO =  recipeListSO.recipeSOList[SpawnRecipeIndex]; //存储随机生成的订单
+        WaitingRecipeSOList.Add(recipeSO);
+        OnRecipeSpawned?.Invoke(this, EventArgs.Empty);
     }
 
     public void DeliveryRecipe(PlateKitchenObject plateKitchenObject)
@@ -68,17 +78,45 @@ public class DeliveryManger : MonoBehaviour
 
                 if (plateMatchRecipe)
                 {
-                    WaitingRecipeSOList.Remove(waitingRecipe);
-                    successfulRecipeAmount++;
-                    DeliverySuccess?.Invoke(this, EventArgs.Empty);
-                    OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
+                    DeliverRecipeSuccessServerRpc(i);
                     return;
                 }
             }
             //提交失败
-            DeliveryFailed?.Invoke(this, EventArgs.Empty);
+            DeliverIncorrectRecipeServerRpc();
         }
     }
+
+    [ServerRpc(RequireOwnership = false)] //允许客户端调用服务器端的函数
+    private void DeliverIncorrectRecipeServerRpc() 
+    {
+        DeliverIncorrectRecipeClientRpc();
+    }
+
+    [ClientRpc]
+    private void DeliverIncorrectRecipeClientRpc() 
+    {
+        DeliveryFailed?.Invoke(this, EventArgs.Empty);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void DeliverRecipeSuccessServerRpc(int waitingRecipeSOListIndex)
+    {
+        DeliverRecipeSuccessClientRpc(waitingRecipeSOListIndex);
+    }
+
+    [ClientRpc]
+    private void DeliverRecipeSuccessClientRpc(int waitingRecipeSOListIndex)
+    {
+        successfulRecipeAmount++;
+        WaitingRecipeSOList.RemoveAt(waitingRecipeSOListIndex);
+        DeliverySuccess?.Invoke(this, EventArgs.Empty);
+        OnRecipeCompleted?.Invoke(this, EventArgs.Empty);
+    }
+
+
+
+
 
     public List<RecipeSO> GetRecipeListSO()
     {

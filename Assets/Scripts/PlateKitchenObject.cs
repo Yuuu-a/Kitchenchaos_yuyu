@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class PlateKitchenObject : KitchenObject
@@ -14,8 +15,9 @@ public class PlateKitchenObject : KitchenObject
     [SerializeField] private List<KitchenObjectSO> validKitchenObejctList;
     private List<KitchenObjectSO> kitchenObjectSOList;
 
-    private void Start()
+    protected override void Awake()
     {
+        base.Awake();
         kitchenObjectSOList = new List<KitchenObjectSO>();
     }
 
@@ -41,6 +43,8 @@ public class PlateKitchenObject : KitchenObject
             return true;
         }
     }
+
+
 
     public List<KitchenObjectSO> GetKitchenObjectSOList()
     {

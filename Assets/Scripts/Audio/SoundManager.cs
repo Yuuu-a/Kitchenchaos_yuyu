@@ -23,7 +23,7 @@ public class SoundManager : MonoBehaviour
         DeliveryManger.Instance.DeliverySuccess += DeliveryManger_DeliverySuccess;
         DeliveryManger.Instance.DeliveryFailed += DeliberyManger_DeliveryFailed;
         CutCounter.OnAnyCut += CutCounter_OnAnyCut;
-        //Player.Instance.OnPickSomething += Player_OnPickSomething;
+        Player.OnAnyPickedSomething += Player_OnPickSomething;
         BaseCounter.OnAnyObjectHere += BaseCounter_OnAnyObjectHere;
         TrashCounter.OnAnyObjectPlacedHere += TrashCounter_OnAnyObjectHere;
     }

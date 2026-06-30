@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9cb1259b644d234d8ad2bfc00f3113c, type: 3}
+  m_Name: Kitchen Object List SO
+  m_EditorClassIdentifier: 
+  kitchenObjectSOList:
+  - {fileID: 11400000, guid: 143534047303c3345a6123d5c3b0afeb, type: 2}
+  - {fileID: 11400000, guid: 4c4b59fa2d256a94792b546d4de80534, type: 2}
+  - {fileID: 11400000, guid: 4cccfd0bf5e106144bf7ac1ee3e5fc54, type: 2}
+  - {fileID: 11400000, guid: ccf6161fb5be3d84590d902d1a3f9fde, type: 2}
+  - {fileID: 11400000, guid: ebd14d5e2414904459f31ee69b317768, type: 2}
+  - {fileID: 11400000, guid: 1ce1420d2458df9459f2ca1cb4c1a0ed, type: 2}
+  - {fileID: 11400000, guid: 6be6e1c3e4f3eed489e532cf46218785, type: 2}
+  - {fileID: 11400000, guid: 46065a88ca9023641b042e051c5d0b37, type: 2}
+  - {fileID: 11400000, guid: 5f45b6233bd97df4499031fcc6b6c9d5, type: 2}
+  - {fileID: 11400000, guid: 0d3f0822c2d1e584eaea335278120c40, type: 2}
+  - {fileID: 11400000, guid: 1300a25e6fc06e54b975add0da626975, type: 2}

@@ -86,6 +86,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7898602973574916907}
   - component: {fileID: 4473437945279408786}
+  - component: {fileID: -3158626740550467187}
+  - component: {fileID: -8136064831858264468}
   m_Layer: 0
   m_Name: Plate
   m_TagString: Untagged
@@ -130,6 +132,34 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1ce1420d2458df9459f2ca1cb4c1a0ed, type: 2}
   - {fileID: 11400000, guid: 6be6e1c3e4f3eed489e532cf46218785, type: 2}
   - {fileID: 11400000, guid: 1300a25e6fc06e54b975add0da626975, type: 2}
+--- !u!114 &-3158626740550467187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4511386196303435376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GlobalObjectIdHash: 951099334
+  AlwaysReplicateAsRoot: 0
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+--- !u!114 &-8136064831858264468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4511386196303435376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce7cbf2ae7d792944886c6044205007f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6037246839739885035
 GameObject:
   m_ObjectHideFlags: 0

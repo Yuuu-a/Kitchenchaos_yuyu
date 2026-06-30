@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class CutCounter : BaseCounter, IHasProgress
@@ -16,23 +17,19 @@ public class CutCounter : BaseCounter, IHasProgress
     new public static void ResetStaticData()
     {
         OnAnyCut = null;
-    } 
+    }
     public override void Interact(Player player)
     {
         if (!IsKitchenObject())
         {
-            if (player.IsKitchenObject()) 
+            if (player.IsKitchenObject())
             {
                 if (HasRecipeWithInput(player.GetKitchenObject().GetKitchenObjectSO()))
                 {
-                    player.GetKitchenObject().SetKitchenObjectParent(this);
-                    cuttingProgress = 0;
-                    CuttingRecipeSO cuttingRecipeSO = GetKitchenObjectSOForInput(GetKitchenObject().GetKitchenObjectSO());
+                    KitchenObject kitchenObject = player.GetKitchenObject();
+                    kitchenObject.SetKitchenObjectParent(this);
 
-                    OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs
-                    {
-                        ProgressNormalized = (float)cuttingProgress/ cuttingRecipeSO.cuttingProgressMax //统一类型
-                    });
+                    InteractLogicPlaceObjectOnCounterServerRpc(); //同步切的次数 也可以使用网络变量
                 }
             }
             else
@@ -48,19 +45,56 @@ public class CutCounter : BaseCounter, IHasProgress
                 {
                     if (plateKitchenObject.TryAddIngredient(GetKitchenObject().GetKitchenObjectSO()))
                     {
-                        GetKitchenObject().DestroySelf();
+                        KitchenObject.DestroyKitchenObject(GetKitchenObject());
                     }
-                   
+
                 }
             }
-            else 
+            else
             {
                 GetKitchenObject().SetKitchenObjectParent(player);
             }
         }
     }
 
+    [ServerRpc(RequireOwnership = false)]
+    private void InteractLogicPlaceObjectOnCounterServerRpc()
+    {
+        InteractLogicPlaceObjectOnCounterClientRpc();
+    }
+
+    [ClientRpc]
+    private void InteractLogicPlaceObjectOnCounterClientRpc()
+    {
+        cuttingProgress = 0;
+
+        OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs
+        {
+            ProgressNormalized = 0f
+        });
+
+    }
+
     public override void InteractAlternate(Player player)
+    {
+        if (IsKitchenObject() && HasRecipeWithInput(GetKitchenObject().GetKitchenObjectSO()))
+        {
+            InteractAlternateServerRpc();
+            TestCuttingProgressDoneServerRpc();
+        }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void InteractAlternateServerRpc()
+    {
+        if (IsKitchenObject() && HasRecipeWithInput(GetKitchenObject().GetKitchenObjectSO()))
+        {
+            InteractAlternateClientRpc();
+        }
+    }
+
+    [ClientRpc]
+    private void InteractAlternateClientRpc()
     {
         if (IsKitchenObject() && HasRecipeWithInput(GetKitchenObject().GetKitchenObjectSO()))
         {
@@ -75,11 +109,19 @@ public class CutCounter : BaseCounter, IHasProgress
             OnCut?.Invoke(this, EventArgs.Empty);
             OnAnyCut?.Invoke(this, EventArgs.Empty);
 
-            if (cuttingProgress >= cuttingRecipeSO.cuttingProgressMax)
-            {
-                GetKitchenObject().DestroySelf(); //消除案板上的菜品
-                KitchenObject.SpawnKitchenObject(cuttingRecipeSO.Output, this);//出现切片
-            }
+        }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void TestCuttingProgressDoneServerRpc() //同步切除和生成的菜品 如果在client中会重复执行 因为是networkobject 所以在server中执行即可
+    {
+        CuttingRecipeSO cuttingRecipeSO = GetKitchenObjectSOForInput(GetKitchenObject().GetKitchenObjectSO());
+
+
+        if (cuttingProgress >= cuttingRecipeSO.cuttingProgressMax)
+        {
+            KitchenObject.DestroyKitchenObject(GetKitchenObject());
+            KitchenObject.SpawnKitchenObject(cuttingRecipeSO.Output, this);//出现切片
         }
     }
 
@@ -92,8 +134,8 @@ public class CutCounter : BaseCounter, IHasProgress
 
     private KitchenObjectSO GetOutputForInput(KitchenObjectSO inputKitchenObjectSO)
     {
-        CuttingRecipeSO cuttingRecipeSO =  GetKitchenObjectSOForInput(GetKitchenObject().GetKitchenObjectSO());
-        if(cuttingRecipeSO != null)
+        CuttingRecipeSO cuttingRecipeSO = GetKitchenObjectSOForInput(GetKitchenObject().GetKitchenObjectSO());
+        if (cuttingRecipeSO != null)
         {
             return cuttingRecipeSO.Output;
         }

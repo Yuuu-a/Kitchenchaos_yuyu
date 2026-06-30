@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class PlatesCounter : BaseCounter
@@ -37,13 +38,23 @@ public class PlatesCounter : BaseCounter
         {
             if (spawnPlateCount > 0)
             {
-                spawnPlateCount--;
-
                 KitchenObject.SpawnKitchenObject(kitchenObjectSO, player);
 
-                OnPlateMoved?.Invoke(this, EventArgs.Empty);
+                InteractLogicServerRpc();
             }
         }
         
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void InteractLogicServerRpc() {
+        InteractLogicClientRpc();
+    }
+
+    [ClientRpc]
+    private void InteractLogicClientRpc() {
+        spawnPlateCount--;
+
+        OnPlateMoved?.Invoke(this, EventArgs.Empty);
     }
 }

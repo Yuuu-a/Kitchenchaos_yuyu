@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -13,8 +14,19 @@ public class TrashCounter : BaseCounter
         if (player.IsKitchenObject())
         {
             player.GetKitchenObject().DestroySelf();
-            OnAnyObjectPlacedHere?.Invoke(this, EventArgs.Empty);
         }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void InteractServerRpc()
+    {
+        InteractClientRpc();
+    }
+
+    [ClientRpc]
+    private void InteractClientRpc()
+    {
+        OnAnyObjectPlacedHere?.Invoke(this, EventArgs.Empty);
     }
 
     new public static void ResetStaticData()

@@ -8,9 +8,16 @@ using UnityEngine;
 public class Player : NetworkBehaviour, IKitchenObjectParent
 {
     //public static Player Instance {  get; private set; }
+    public static event EventHandler OnAnyPlayerSpawned;
+    public static event EventHandler OnAnyPickedSomething;
 
+
+    public static void ResetStaticData() { //重置静态数据
+        OnAnyPlayerSpawned = null;
+    }
     public event EventHandler OnPickSomething;
     public event EventHandler<OnSelectedCounterChangeArgs> OnSelectedCounterChange;
+
     public class OnSelectedCounterChangeArgs: EventArgs
     {
         public BaseCounter selectedCounter;
@@ -21,21 +28,29 @@ public class Player : NetworkBehaviour, IKitchenObjectParent
     [SerializeField] private Transform KitchenObjectParentTopPoint; //番茄在板上的位置
     [SerializeField] private float MoveSpeed = 7.0f; //设置为私有 减少复杂度 其他类无法访问
     //[SerializeField] private GameInput gameInput; //挂载一个有GameInput脚本的空对象 可以重复使用这个对象 并且直接实例化会消耗内存
+    public static Player LocalInstance { get; private set; } 
 
     private bool isWalking; //判断条件 变量首字母小写 私有更安全 定义一个公共方法来获取
     private Vector3 lastDir;
     private BaseCounter selectdeCounter;
 
-    private void Awake()
-    {
-        //Instance = this;
 
-    }
+    
 
     private void Start()
     {
         GameInput.Instance.OnInteractAction += GameInput_OnInteractAction;
         GameInput.Instance.OnInteractActionAlter += GameInput_OnInteractActionAlter;
+    }
+
+    public override void OnNetworkSpawn() //重写父类方法 这个方法在网络对象生成时调用
+    {
+        if (IsOwner)
+        {
+            LocalInstance = this;
+        }
+
+        OnAnyPlayerSpawned?.Invoke(this, EventArgs.Empty);
     }
 
     private void GameInput_OnInteractActionAlter(object sender, EventArgs e)
@@ -60,6 +75,7 @@ public class Player : NetworkBehaviour, IKitchenObjectParent
 
     private void Update()
     {
+        if(!IsOwner) return; //如果不是本地玩家就不执行下面的代码
         HandleMovement();
         HandleInteractions();
     }
@@ -181,5 +197,10 @@ public class Player : NetworkBehaviour, IKitchenObjectParent
     public bool IsKitchenObject()
     {
         return kitchenObject != null;
+    }
+
+    public NetworkObject GetNetworkObject()
+    {
+        return NetworkObject;
     }
 }

@@ -9,5 +9,6 @@ public class ResetStaticData : MonoBehaviour //重置静态事件监听的方法
         BaseCounter.ResetStaticData();
         CutCounter.ResetStaticData();
         TrashCounter.ResetStaticData();
+        Player.ResetStaticData();
     }
 }

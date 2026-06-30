@@ -1,36 +1,57 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-public class KitchenObject : MonoBehaviour
+public class KitchenObject : NetworkBehaviour
 {
+
     [SerializeField] private KitchenObjectSO KitchenObjectSO;
 
+    private FollowTransform followTransform;
     private IKitchenObjectParent kitchenObjectParent;
     public KitchenObjectSO GetKitchenObjectSO()
     {
-        return KitchenObjectSO; 
+        return KitchenObjectSO;
     }
-    
-    public void SetKitchenObjectParent(IKitchenObjectParent kitchenObjectParent) //实现菜品的移动
+
+    protected virtual void Awake()
     {
-        if(this.kitchenObjectParent != null)
+        followTransform = GetComponent<FollowTransform>();
+    }
+
+    public void SetKitchenObjectParent(IKitchenObjectParent kitchenObjectParent)
+    {
+        SetKitchenObjectParentServerRpc(kitchenObjectParent.GetNetworkObject());
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void SetKitchenObjectParentServerRpc(NetworkObjectReference kitchenObjectParentNetworkObjectReference)
+    {
+        SetKitchenObjectParentClientRpc(kitchenObjectParentNetworkObjectReference);
+    }
+
+    [ClientRpc]
+    private void SetKitchenObjectParentClientRpc(NetworkObjectReference kitchenObjectParentNetworkObjectReference)
+    {
+        kitchenObjectParentNetworkObjectReference.TryGet(out NetworkObject kitchenObjectParentNetworkObject);
+        IKitchenObjectParent kitchenObjectParent = kitchenObjectParentNetworkObject.GetComponent<IKitchenObjectParent>();
+
+        if (this.kitchenObjectParent != null)
         {
-            this.kitchenObjectParent.ClearKitchenObject(); //如果已经属于某个类 清楚
+            this.kitchenObjectParent.ClearKitchenObject();
         }
 
         this.kitchenObjectParent = kitchenObjectParent;
 
-        if (this.kitchenObjectParent.IsKitchenObject())
+        if (kitchenObjectParent.IsKitchenObject())
         {
-            Debug.LogError("已经存在一个KitchenObjectParent"); //判断是否有菜品 有就不生成
-            return;
+            Debug.LogError("已经有一个kitchenObject了");
         }
 
         kitchenObjectParent.SetKitchenObject(this);
 
-        transform.SetParent(kitchenObjectParent.GetKitchenObjectFollowTransform()); //将父对象设为传入的类
-        transform.localPosition = Vector3.zero;
+        followTransform.SetTargetTransform(kitchenObjectParent.GetKitchenObjectFollowTransform());
     }
     public IKitchenObjectParent GetKitchenObjectParent()
     {
@@ -39,13 +60,17 @@ public class KitchenObject : MonoBehaviour
 
     public void DestroySelf()
     {
-        kitchenObjectParent.ClearKitchenObject();
         Destroy(gameObject);
+    }
+
+    public void ClearKitchenObjectOnParent()
+    {
+        kitchenObjectParent.ClearKitchenObject();
     }
 
     public bool TryGetPlate(out PlateKitchenObject plateKitchenOject)
     {
-        if(this is PlateKitchenObject)
+        if (this is PlateKitchenObject)
         {
             plateKitchenOject = this as PlateKitchenObject;
             return true;
@@ -53,17 +78,17 @@ public class KitchenObject : MonoBehaviour
         else
         {
             plateKitchenOject = null;
-            return false; 
+            return false;
         }
     }
 
-    public static KitchenObject SpawnKitchenObject(KitchenObjectSO kitchenObjectSO, IKitchenObjectParent IkitchenObjectParent)
+    public static void SpawnKitchenObject(KitchenObjectSO kitchenObjectSO, IKitchenObjectParent kitchenObjectParent)
     {
-        Transform kitchenObjectTransform = Instantiate(kitchenObjectSO.prefab);
-        KitchenObject kitchenObject = kitchenObjectTransform.GetComponent<KitchenObject>();
+        KitchenGameMultiplayer.Instance.SpawnKitchenObject(kitchenObjectSO, kitchenObjectParent);
+    }
 
-        kitchenObject.SetKitchenObjectParent(IkitchenObjectParent);
-
-        return kitchenObject;
+    public static void DestroyKitchenObject(KitchenObject kitchenObject)
+    {
+        KitchenGameMultiplayer.Instance.DestroyKitchenObject(kitchenObject);
     }
 }
