@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class ClearCounter : BaseCounter
 {
-    [SerializeField] private KitchenObjectSO KitchenObjectSO; 
+    [SerializeField] private KitchenObjectSO KitchenObjectSO;
 
     public override void Interact(Player player)
     {
+        Debug.Log($"[ClearCounter] Interact on {(IsServer ? "Server" : "Client")} IsSpawned={IsSpawned} CounterNetId={NetworkObjectId} CounterHasObject={IsKitchenObject()} PlayerNetId={player.NetworkObjectId} PlayerHasObject={player.IsKitchenObject()}");
+
         if (!IsKitchenObject())
         {
             if (player.IsKitchenObject())
@@ -23,11 +25,11 @@ public class ClearCounter : BaseCounter
         {
             if (player.IsKitchenObject()) //玩家有东西
             {
-                if(player.GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject))
+                if (player.GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject))
                 {
                     if (plateKitchenObject.TryAddIngredient(GetKitchenObject().GetKitchenObjectSO()))
                     {
-                        GetKitchenObject().DestroySelf();
+                        KitchenObject.DestroyKitchenObject(GetKitchenObject());
                     }
                 }
                 else // 玩家有东西但不是盘子 柜台有盘子
@@ -38,7 +40,7 @@ public class ClearCounter : BaseCounter
                     {
                         if (plateKitchenObject.TryAddIngredient(player.GetKitchenObject().GetKitchenObjectSO()))
                         {
-                            player.GetKitchenObject().DestroySelf();
+                            KitchenObject.DestroyKitchenObject(player.GetKitchenObject());
                         }
                     }
                 }
@@ -50,5 +52,5 @@ public class ClearCounter : BaseCounter
         }
     }
 
-   
+
 }

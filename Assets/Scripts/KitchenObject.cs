@@ -22,19 +22,31 @@ public class KitchenObject : NetworkBehaviour
 
     public void SetKitchenObjectParent(IKitchenObjectParent kitchenObjectParent)
     {
-        SetKitchenObjectParentServerRpc(kitchenObjectParent.GetNetworkObject());
+        NetworkObject parentNetworkObject = kitchenObjectParent.GetNetworkObject();
+        Debug.Log($"[KitchenObject] SetKitchenObjectParent request on {(IsServer ? "Server" : "Client")} ObjectNetId={NetworkObjectId} ObjectSpawned={IsSpawned} ParentNetId={parentNetworkObject.NetworkObjectId} ParentSpawned={parentNetworkObject.IsSpawned}");
+
+        SetKitchenObjectParentServerRpc(parentNetworkObject);
     }
 
     [ServerRpc(RequireOwnership = false)]
     private void SetKitchenObjectParentServerRpc(NetworkObjectReference kitchenObjectParentNetworkObjectReference)
     {
+        Debug.Log($"[KitchenObject] SetKitchenObjectParentServerRpc ObjectNetId={NetworkObjectId}");
         SetKitchenObjectParentClientRpc(kitchenObjectParentNetworkObjectReference);
     }
 
     [ClientRpc]
     private void SetKitchenObjectParentClientRpc(NetworkObjectReference kitchenObjectParentNetworkObjectReference)
     {
-        kitchenObjectParentNetworkObjectReference.TryGet(out NetworkObject kitchenObjectParentNetworkObject);
+        bool parentFound = kitchenObjectParentNetworkObjectReference.TryGet(out NetworkObject kitchenObjectParentNetworkObject);
+        Debug.Log($"[KitchenObject] SetKitchenObjectParentClientRpc on {(IsServer ? "Server" : "Client")} ObjectNetId={NetworkObjectId} ParentFound={parentFound}");
+
+        if (!parentFound || kitchenObjectParentNetworkObject == null)
+        {
+            Debug.LogError("[KitchenObject] Parent NetworkObject was not found on client.");
+            return;
+        }
+
         IKitchenObjectParent kitchenObjectParent = kitchenObjectParentNetworkObject.GetComponent<IKitchenObjectParent>();
 
         if (this.kitchenObjectParent != null)

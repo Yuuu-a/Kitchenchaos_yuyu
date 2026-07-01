@@ -13,7 +13,8 @@ public class TrashCounter : BaseCounter
     {
         if (player.IsKitchenObject())
         {
-            player.GetKitchenObject().DestroySelf();
+            KitchenObject.DestroyKitchenObject(player.GetKitchenObject());
+            InteractServerRpc();
         }
     }
 

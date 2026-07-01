@@ -18,7 +18,10 @@ public class KitchenGameMultiplayer : NetworkBehaviour
 
     public void SpawnKitchenObject(KitchenObjectSO kitchenObjectSO, IKitchenObjectParent kitchenObjectParent) //多人模式生成
     {
-        SpawnKitchenObjectServerRpc(GetKitchenObjectSOIndex(kitchenObjectSO), kitchenObjectParent.GetNetworkObject());
+        NetworkObject parentNetworkObject = kitchenObjectParent.GetNetworkObject();
+        Debug.Log($"[KitchenGameMultiplayer] SpawnKitchenObject request on {(IsServer ? "Server" : "Client")} Object={kitchenObjectSO.name} ParentNetId={parentNetworkObject.NetworkObjectId} ParentSpawned={parentNetworkObject.IsSpawned}");
+
+        SpawnKitchenObjectServerRpc(GetKitchenObjectSOIndex(kitchenObjectSO), parentNetworkObject);
 
     }
 
@@ -27,7 +30,15 @@ public class KitchenGameMultiplayer : NetworkBehaviour
     {
         KitchenObjectSO kitchenObjectSO = GetKitchenObjectSOFromIndex(kitchenObjectSOIndex);
 
-        kitchenObjectParentNetworkObjectReference.TryGet(out NetworkObject kitchenObjectParentNetworkObject);
+        bool parentFound = kitchenObjectParentNetworkObjectReference.TryGet(out NetworkObject kitchenObjectParentNetworkObject);
+        Debug.Log($"[KitchenGameMultiplayer] SpawnKitchenObjectServerRpc ObjectIndex={kitchenObjectSOIndex} ParentFound={parentFound}");
+
+        if (!parentFound || kitchenObjectParentNetworkObject == null)
+        {
+            Debug.LogError("[KitchenGameMultiplayer] Parent NetworkObject was not found on server.");
+            return;
+        }
+
         IKitchenObjectParent kitchenObjectParent = kitchenObjectParentNetworkObject.GetComponent<IKitchenObjectParent>();
 
         if (kitchenObjectParent.IsKitchenObject())
@@ -40,6 +51,7 @@ public class KitchenGameMultiplayer : NetworkBehaviour
 
         NetworkObject kitchenObjectNetworkObject = kitchenObjectTransform.GetComponent<NetworkObject>();
         kitchenObjectNetworkObject.Spawn(true);
+        Debug.Log($"[KitchenGameMultiplayer] Spawned KitchenObject NetId={kitchenObjectNetworkObject.NetworkObjectId} IsSpawned={kitchenObjectNetworkObject.IsSpawned}");
 
         KitchenObject kitchenObject = kitchenObjectTransform.GetComponent<KitchenObject>();
 
